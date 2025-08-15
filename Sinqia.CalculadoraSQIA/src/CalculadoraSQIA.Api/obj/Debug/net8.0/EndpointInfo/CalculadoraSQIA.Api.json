@@ -1,0 +1,131 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "CalculadoraSQIA.Api",
+    "version": "1.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "CalculadoraSQIA.Api"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/calculo": {
+      "post": {
+        "tags": [
+          "CalculadoraSQIA.Api"
+        ],
+        "operationId": "CalcularPosFixado",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalculoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalculoRequest": {
+        "type": "object",
+        "properties": {
+          "valorAplicado": {
+            "type": "number",
+            "format": "double"
+          },
+          "dataAplicacao": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFinal": {
+            "type": "string",
+            "format": "date"
+          },
+          "indexador": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CalculoResponse": {
+        "type": "object",
+        "properties": {
+          "fatorAcumulado": {
+            "type": "number",
+            "format": "double"
+          },
+          "valorAtualizado": {
+            "type": "number",
+            "format": "double"
+          },
+          "diasUteisConsiderados": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detalhes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DetalheDiario"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DetalheDiario": {
+        "type": "object",
+        "properties": {
+          "dataReferencia": {
+            "type": "string",
+            "format": "date"
+          },
+          "taxaAnual": {
+            "type": "number",
+            "format": "double"
+          },
+          "fatorDiario": {
+            "type": "number",
+            "format": "double"
+          },
+          "fatorAcumulado": {
+            "type": "number",
+            "format": "double"
+          },
+          "valorAtualizado": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
